@@ -1,0 +1,18 @@
+/* ==========================================================================
+   Navbar · estilos propios
+   Complementa a theme.css (.se-navbar) y a Bootstrap (navbar-expand-lg, offcanvas).
+   ========================================================================== */
+
+/* Íconos de los botones del header (campana, mensajes, perfil, menú).
+   El line-height evita que el botón con ícono sea más alto que los de texto */
+.se-navbar .btn-icono .bi {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+/* Menú lateral (móvil y tablet): borde explícito de 1 px dorado (README §8).
+   En escritorio Bootstrap lo deja sin borde, por lo que no se ve */
+.se-navbar .offcanvas {
+  --bs-offcanvas-border-width: 1px;
+  --bs-offcanvas-border-color: var(--se-dorado);
+}

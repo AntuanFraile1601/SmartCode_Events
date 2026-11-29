@@ -1,0 +1,505 @@
+/* ==========================================================================
+   SmartCode - Events · theme.css
+   Base visual compartida de las interfaces de la vista Cliente.
+   Fuente de los valores: plantilla-estilos-cliente.md (README)
+
+   Orden de carga: Bootstrap → Bootstrap Icons → theme.css → CSS de cada interfaz.
+
+   Índice
+    1. Fuentes locales
+    2. Variables del tema (--se-)
+    3. Variables de Bootstrap
+    4. Tipografía
+    5. Divisores e imágenes vacías
+    6. Botones
+    7. Navbar
+    8. Footer
+    9. Campos de formulario y mensajes bajo el campo
+   10. Tarjetas y modales
+   11. Mensajes flotantes
+   12. Etiquetas de estado
+   13. Paginación
+   14. Íconos
+   15. Deshabilitado y solo lectura
+   ========================================================================== */
+
+/* ==========================================================================
+   1. FUENTES LOCALES
+   Pendiente de incorporar los archivos Playfair Display 700 y Lato 400/700.
+   Mientras tanto, se utilizan las fuentes de respaldo definidas en las variables.
+   ========================================================================== */
+
+/* ==========================================================================
+   2. VARIABLES DEL TEMA (README §2, §3, §4 y §6)
+   Único lugar donde se escribe cada valor. El resto del archivo usa var(--se-...).
+   ========================================================================== */
+:root {
+  /* Paleta base (§2) */
+  --se-azul-marino: #000080;
+  --se-azul-marino-rgb: 0, 0, 128; /* Mismo azul marino: Bootstrap exige formato rgb en los enlaces */
+  --se-dorado: #EFBF04;
+  --se-dorado-oscuro: #D39C2F;
+  --se-blanco: #FFFFFF;
+  --se-gris-pagina: #D3D3D3;
+  --se-gris-placeholder: #E6E6E6;
+  --se-gris-icono-placeholder: #B3B3B3;
+  --se-gris-secundario: #898989;
+  --se-gris-texto: #333333;
+  --se-gris-oscuro: #606060;
+  --se-gris-punto: #AFAFAF;
+  --se-verde: #008000;
+  --se-rojo: #FF2C2C;
+
+  /* Tonos de apoyo (§3). El texto y el borde de cada tono reutilizan la paleta base */
+  --se-fondo-error: #F5DFDF;
+  --se-borde-error: #FA8181;
+  --se-fondo-exito: #DBE8DB;
+  --se-borde-exito: #7FBC7F;
+  --se-fondo-pago-completo: #FDF5DA;
+  --se-fondo-pago-parcial: #F8F0E0;
+  --se-fondo-sin-pagos: #EDEDED;
+  --se-fondo-leyenda-disponible: #FDF8E5;   /* Lo usa el calendario */
+  --se-fondo-leyenda-reservada: #FBF5EA;    /* Lo usa el calendario */
+  --se-fondo-leyenda-no-disponible: #EFEFEF;
+  --se-punto-reservado: #E9CD97;            /* Lo usa el calendario */
+
+  /* Tipografía (§6) */
+  --se-fuente-titulos: "Playfair Display", Georgia, serif;
+  --se-fuente-base: "Lato", Arial, sans-serif;
+
+  /* Deshabilitado y solo lectura (§4) */
+  --se-opacidad-deshabilitado: 0.5;
+}
+
+
+/* ==========================================================================
+   3. VARIABLES DE BOOTSTRAP (README §15)
+   Se asigna el valor del tema a la variable --bs-* que Bootstrap ya expone.
+   ========================================================================== */
+:root {
+  /* Texto y fondo de la página */
+  --bs-body-font-family: var(--se-fuente-base);
+  --bs-body-color: var(--se-gris-texto);
+  --bs-body-bg: var(--se-gris-pagina);
+  --bs-heading-color: var(--se-azul-marino);
+
+  /* Enlaces */
+  --bs-link-color: var(--se-azul-marino);
+  --bs-link-color-rgb: var(--se-azul-marino-rgb);
+  --bs-link-hover-color: var(--se-azul-marino);
+  --bs-link-hover-color-rgb: var(--se-azul-marino-rgb);
+
+  /* Borde de 1 px (§7) y anillo de foco (§9) */
+  --bs-border-width: 1px;
+  --bs-focus-ring-color: var(--se-azul-marino);
+
+  /* Mensajes bajo el formulario (§9) */
+  --bs-form-valid-color: var(--se-verde);
+  --bs-form-valid-border-color: var(--se-verde);
+  --bs-form-invalid-color: var(--se-rojo);
+  --bs-form-invalid-border-color: var(--se-rojo);
+}
+
+
+/* ==========================================================================
+   4. TIPOGRAFÍA (README §6)
+   Playfair Display solo en títulos. Todo lo demás usa Lato (viene del body).
+   ========================================================================== */
+
+/* Títulos de pantalla, tarjeta, modal y columna del footer */
+.se-titulo,
+.card-title,
+.modal-title {
+  font-family: var(--se-fuente-titulos);
+  font-weight: 700;
+  color: var(--se-azul-marino);
+}
+
+/* Categoría, valores monetarios y copyright */
+.se-categoria,
+.se-monto,
+.se-copyright {
+  font-weight: 700;
+  color: var(--se-dorado);
+}
+
+/* Subtítulos, etiquetas de formulario y valores de datos */
+.se-subtitulo,
+.se-valor-dato,
+.form-label {
+  font-weight: 400;
+  color: var(--se-gris-secundario);
+}
+
+/* Etiqueta de dato ("Fecha:", "Horario:") */
+.se-etiqueta-dato {
+  font-weight: 700;
+  color: var(--se-azul-marino);
+}
+
+
+/* ==========================================================================
+   5. DIVISORES E IMÁGENES VACÍAS (README §8 y §2)
+   ========================================================================== */
+
+/* Línea dorada de 1 px (se usa con <hr>) */
+.se-divisor {
+  border: 0;
+  border-top: var(--bs-border-width) solid var(--se-dorado);
+  opacity: 1;
+}
+
+/* Caja de imagen vacía (logo, fotos, banner) */
+.se-imagen-vacia {
+  color: var(--se-gris-icono-placeholder);
+  background-color: var(--se-gris-placeholder);
+  border: var(--bs-border-width) solid var(--se-gris-placeholder);
+}
+
+
+/* ==========================================================================
+   6. BOTONES (README §9)
+   Se usan junto con la clase .btn de Bootstrap: <button class="btn btn-principal">
+   ========================================================================== */
+
+/* Reglas comunes: Lato 700, esquinas totalmente redondeadas, foco y deshabilitado */
+.btn-principal,
+.btn-secundario,
+.btn-oscuro,
+.btn-confirmacion,
+.btn-icono {
+  --bs-btn-font-weight: 700;
+  --bs-btn-border-radius: var(--bs-border-radius-pill);
+  --bs-btn-disabled-opacity: var(--se-opacidad-deshabilitado);
+  --bs-btn-focus-box-shadow: 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
+}
+
+/* Principal (CTA): fondo dorado. Hover: fondo dorado oscuro */
+.btn-principal {
+  --bs-btn-color: var(--se-azul-marino);
+  --bs-btn-bg: var(--se-dorado);
+  --bs-btn-border-color: var(--se-dorado);
+  --bs-btn-hover-color: var(--se-azul-marino);
+  --bs-btn-hover-bg: var(--se-dorado-oscuro);
+  --bs-btn-hover-border-color: var(--se-dorado-oscuro);
+  --bs-btn-active-color: var(--se-azul-marino);
+  --bs-btn-active-bg: var(--se-dorado-oscuro);
+  --bs-btn-active-border-color: var(--se-dorado-oscuro);
+  --bs-btn-disabled-color: var(--se-azul-marino);
+  --bs-btn-disabled-bg: var(--se-dorado);
+  --bs-btn-disabled-border-color: var(--se-dorado);
+}
+
+/* Secundario: fondo blanco, borde azul marino.
+   Con la clase .active (NavLink) se ve como "Página actual" del nav */
+.btn-secundario {
+  --bs-btn-color: var(--se-azul-marino);
+  --bs-btn-bg: var(--se-blanco);
+  --bs-btn-border-color: var(--se-azul-marino);
+  --bs-btn-hover-color: var(--se-azul-marino);
+  --bs-btn-hover-bg: var(--se-blanco);
+  --bs-btn-hover-border-color: var(--se-azul-marino);
+  --bs-btn-active-color: var(--se-blanco);
+  --bs-btn-active-bg: var(--se-azul-marino);
+  --bs-btn-active-border-color: var(--se-azul-marino);
+  --bs-btn-disabled-color: var(--se-azul-marino);
+  --bs-btn-disabled-bg: var(--se-blanco);
+  --bs-btn-disabled-border-color: var(--se-azul-marino);
+}
+
+/* Oscuro: fondo azul marino (Cancelar, Cerrar, Cerrar Sesión) */
+.btn-oscuro {
+  --bs-btn-color: var(--se-blanco);
+  --bs-btn-bg: var(--se-azul-marino);
+  --bs-btn-border-color: var(--se-azul-marino);
+  --bs-btn-hover-color: var(--se-blanco);
+  --bs-btn-hover-bg: var(--se-azul-marino);
+  --bs-btn-hover-border-color: var(--se-azul-marino);
+  --bs-btn-active-color: var(--se-blanco);
+  --bs-btn-active-bg: var(--se-azul-marino);
+  --bs-btn-active-border-color: var(--se-azul-marino);
+  --bs-btn-disabled-color: var(--se-blanco);
+  --bs-btn-disabled-bg: var(--se-azul-marino);
+  --bs-btn-disabled-border-color: var(--se-azul-marino);
+}
+
+/* Confirmación: fondo verde (Agregado a la Cotización, Seleccionado) */
+.btn-confirmacion {
+  --bs-btn-color: var(--se-blanco);
+  --bs-btn-bg: var(--se-verde);
+  --bs-btn-border-color: var(--se-verde);
+  --bs-btn-hover-color: var(--se-blanco);
+  --bs-btn-hover-bg: var(--se-verde);
+  --bs-btn-hover-border-color: var(--se-verde);
+  --bs-btn-active-color: var(--se-blanco);
+  --bs-btn-active-bg: var(--se-verde);
+  --bs-btn-active-border-color: var(--se-verde);
+  --bs-btn-disabled-color: var(--se-blanco);
+  --bs-btn-disabled-bg: var(--se-verde);
+  --bs-btn-disabled-border-color: var(--se-verde);
+}
+
+/* Botón que solo contiene un ícono (campana, mensajes, perfil, menú).
+   Borde del mismo color que el fondo del header (§8) */
+.btn-icono {
+  --bs-btn-color: var(--se-azul-marino);
+  --bs-btn-bg: var(--se-blanco);
+  --bs-btn-border-color: var(--se-blanco);
+  --bs-btn-hover-color: var(--se-azul-marino);
+  --bs-btn-hover-bg: var(--se-blanco);
+  --bs-btn-hover-border-color: var(--se-blanco);
+  --bs-btn-active-color: var(--se-azul-marino);
+  --bs-btn-active-bg: var(--se-blanco);
+  --bs-btn-active-border-color: var(--se-blanco);
+  --bs-btn-disabled-color: var(--se-azul-marino);
+  --bs-btn-disabled-bg: var(--se-blanco);
+  --bs-btn-disabled-border-color: var(--se-blanco);
+}
+
+
+/* ==========================================================================
+   7. NAVBAR (README §10)
+   Fondo blanco con línea dorada de 1 px en el borde inferior.
+   ========================================================================== */
+.se-navbar {
+  background-color: var(--se-blanco);
+  border-bottom: var(--bs-border-width) solid var(--se-dorado);
+}
+
+/* Menú desplegable lateral del header en pantallas pequeñas */
+.se-navbar .offcanvas {
+  --bs-offcanvas-bg: var(--se-blanco);
+}
+
+/* Punto de "sin leer" superpuesto al ícono (§8).
+   Posición y tamaño se resuelven en el JSX con utilidades de Bootstrap */
+.se-punto-sin-leer {
+  background-color: var(--se-dorado);
+  border: var(--bs-border-width) solid var(--se-dorado);
+  border-radius: var(--bs-border-radius-pill);
+}
+
+
+/* ==========================================================================
+   8. FOOTER (README §10)
+   Fondo blanco con línea dorada de 1 px en el borde superior.
+   Títulos: .se-titulo · Enlaces: azul marino (global) · Copyright: .se-copyright
+   ========================================================================== */
+.se-footer {
+  color: var(--se-gris-texto);
+  background-color: var(--se-blanco);
+  border-top: var(--bs-border-width) solid var(--se-dorado);
+}
+
+
+/* ==========================================================================
+   9. CAMPOS DE FORMULARIO Y MENSAJES BAJO EL CAMPO (README §9)
+   Fondo blanco, borde dorado, texto azul marino, esquinas totalmente redondeadas.
+   Los mensajes .invalid-feedback y .valid-feedback toman su color de la sección 3.
+   ========================================================================== */
+.form-control,
+.form-select {
+  color: var(--se-azul-marino);
+  background-color: var(--se-blanco);
+  border-color: var(--se-dorado);
+  border-radius: var(--bs-border-radius-pill);
+}
+
+.form-control:focus,
+.form-select:focus {
+  color: var(--se-azul-marino);
+  background-color: var(--se-blanco);
+  border-color: var(--se-dorado);
+  box-shadow: 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
+}
+
+/* Sin el ícono propio de Bootstrap: los íconos son solo de Bootstrap Icons (§14) */
+.form-control.is-valid,
+.form-control.is-invalid {
+  background-image: none;
+}
+
+
+/* ==========================================================================
+   10. TARJETAS Y MODALES (README §9)
+   Fondo blanco, borde azul marino y línea dorada bajo el título.
+   La sombra suave usa --bs-box-shadow-sm de Bootstrap, aplicada con box-shadow.
+   ========================================================================== */
+
+
+.card {
+  --bs-card-bg: var(--se-blanco);
+  --bs-card-cap-bg: var(--se-blanco);
+  --bs-card-border-color: var(--se-azul-marino);
+  box-shadow: var(--bs-box-shadow-sm);
+}
+
+.card-header {
+  border-bottom-color: var(--se-dorado);
+}
+
+.modal {
+  --bs-modal-bg: var(--se-blanco);
+  --bs-modal-border-color: var(--se-azul-marino);
+  --bs-modal-header-border-color: var(--se-dorado);
+}
+
+.modal-content {
+  box-shadow: var(--bs-box-shadow-sm);
+}
+
+
+/* ==========================================================================
+   11. MENSAJES FLOTANTES (README §3 y §9)
+   Forma de píldora. Se usan junto con .toast: <div class="toast toast-error">
+   La ubicación (centrado arriba) se resuelve en el JSX con utilidades de Bootstrap.
+   ========================================================================== */
+.toast {
+  --bs-toast-border-radius: var(--bs-border-radius-pill);
+}
+
+.toast-error {
+  --bs-toast-bg: var(--se-fondo-error);
+  --bs-toast-border-color: var(--se-borde-error);
+  --bs-toast-color: var(--se-rojo);
+}
+
+.toast-exito {
+  --bs-toast-bg: var(--se-fondo-exito);
+  --bs-toast-border-color: var(--se-borde-exito);
+  --bs-toast-color: var(--se-verde);
+}
+
+
+/* ==========================================================================
+   12. ETIQUETAS DE ESTADO (README §3 y §5)
+   Se usan junto con .badge: <span class="badge badge-positivo">Confirmada</span>
+   El rojo no se usa en estados.
+   ========================================================================== */
+.badge-positivo,
+.badge-espera,
+.badge-negativo,
+.badge-sin-actividad {
+  --bs-badge-border-radius: var(--bs-border-radius-pill);
+}
+
+/* Positivo / avanzado */
+.badge-positivo {
+  --bs-badge-color: var(--se-dorado);
+  background-color: var(--se-fondo-pago-completo);
+  border: var(--bs-border-width) solid var(--se-dorado);
+}
+
+/* En espera / en curso */
+.badge-espera {
+  --bs-badge-color: var(--se-dorado-oscuro);
+  background-color: var(--se-fondo-pago-parcial);
+  border: var(--bs-border-width) solid var(--se-dorado-oscuro);
+}
+
+/* Negativo / terminal */
+.badge-negativo {
+  --bs-badge-color: var(--se-gris-oscuro);
+  --bs-badge-bg: transparent;
+  border: var(--bs-border-width) solid var(--se-gris-oscuro);
+}
+
+/* Sin actividad */
+.badge-sin-actividad {
+  --bs-badge-color: var(--se-gris-secundario);
+  background-color: var(--se-fondo-sin-pagos);
+  border: var(--bs-border-width) solid var(--se-gris-secundario);
+}
+
+/* Pendiente de observaciones (clase independiente) */
+.badge-observaciones {
+  --bs-badge-color: var(--se-blanco);
+  --bs-badge-border-radius: var(--bs-border-radius-pill);
+  background-color: var(--se-dorado-oscuro);
+  border: var(--bs-border-width) solid var(--se-dorado-oscuro);
+}
+
+/* ==========================================================================
+   13. PAGINACIÓN (README §9)
+   Blanco con borde y flecha azul marino. La forma circular (tamaño) queda
+   pendiente de las medidas de la primera interfaz (§7).
+   ========================================================================== */
+.pagination {
+  --bs-pagination-color: var(--se-azul-marino);
+  --bs-pagination-bg: var(--se-blanco);
+  --bs-pagination-border-color: var(--se-azul-marino);
+  --bs-pagination-border-radius: var(--bs-border-radius-pill);
+  --bs-pagination-hover-color: var(--se-azul-marino);
+  --bs-pagination-hover-bg: var(--se-blanco);
+  --bs-pagination-hover-border-color: var(--se-azul-marino);
+  --bs-pagination-focus-color: var(--se-azul-marino);
+  --bs-pagination-focus-bg: var(--se-blanco);
+  --bs-pagination-focus-box-shadow: 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
+  --bs-pagination-active-color: var(--se-blanco);
+  --bs-pagination-active-bg: var(--se-azul-marino);
+  --bs-pagination-active-border-color: var(--se-azul-marino);
+  --bs-pagination-disabled-color: var(--se-azul-marino);
+  --bs-pagination-disabled-bg: var(--se-blanco);
+  --bs-pagination-disabled-border-color: var(--se-azul-marino);
+}
+
+
+/* ==========================================================================
+   14. ÍCONOS (README §14)
+   El ícono hereda el color con currentColor; estas clases asignan el color
+   indicado en el catálogo: <i class="bi bi-bell se-icono-dorado" aria-hidden="true"></i>
+   ========================================================================== */
+.se-icono-azul {
+  color: var(--se-azul-marino);
+}
+
+.se-icono-dorado {
+  color: var(--se-dorado);
+}
+
+.se-icono-dorado-oscuro {
+  color: var(--se-dorado-oscuro);
+}
+
+.se-icono-verde {
+  color: var(--se-verde);
+}
+
+.se-icono-rojo {
+  color: var(--se-rojo);
+}
+
+.se-icono-gris-oscuro {
+  color: var(--se-gris-oscuro);
+}
+
+
+/* ==========================================================================
+   15. DESHABILITADO Y SOLO LECTURA (README §4)
+   50 % de opacidad, sin cambiar los colores base. Un deshabilitado no responde a clic.
+   Los botones ya lo resuelven con --bs-btn-disabled-opacity (sección 6).
+   ========================================================================== */
+
+/* Ítems no disponibles, días del calendario, tarjetas sin stock */
+.se-deshabilitado {
+  opacity: var(--se-opacidad-deshabilitado);
+  pointer-events: none;
+}
+
+/* Campos deshabilitados y de solo lectura */
+.form-control:disabled,
+.se-solo-lectura,
+.form-select:disabled {
+  background-color: var(--se-blanco);
+  opacity: var(--se-opacidad-deshabilitado);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  pointer-events: none;
+}
+
+/* Páginas de la paginación que no se pueden usar */
+.page-item.disabled {
+  opacity: var(--se-opacidad-deshabilitado);
+}

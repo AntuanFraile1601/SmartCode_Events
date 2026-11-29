@@ -1,0 +1,10 @@
+/* ==========================================================================
+   Footer · estilos propios
+   Complementa a theme.css (.se-footer, .se-titulo, .se-divisor, .se-copyright)
+   y a Bootstrap (grilla y utilidades del JSX).
+   ========================================================================== */
+
+/* Títulos de columna: tamaño fijo, sin el crecimiento por ancho que Bootstrap da a los h2 */
+.se-footer .se-titulo {
+  font-size: 1.125rem;
+}
