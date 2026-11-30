@@ -1,0 +1,32 @@
+{
+    "modulo 1 ":"",
+
+    " 1. personas":[
+        {
+            "Id_persona":"1",
+            "Nombre_completo":"Esteban",
+            "Tipo_documento":"tarjeta de identidad",
+            "numero_documento":"123456789",
+            "correo_electronico":"esteban123@gmail.com",
+            "telefono":"3214152139"
+        }
+    
+    ],
+
+         "2. roles":[
+        {
+            "id_rol":1,
+            "nombre_rol":"Administrador"
+        }
+    ],
+
+         "3. usuarios":[
+        {
+         "id_usuario":1,
+            "contraseña":"contraseña123",
+            "id_rol":1,
+         "estado_cuenta":"ACTIVA"
+        }
+  ]
+}
+
