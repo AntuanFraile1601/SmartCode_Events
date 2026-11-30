@@ -39,11 +39,6 @@
         {
          "id_rol":2,
          "nombre_rol":"Cliente"
-        },
-
-        {
-         "id_rol": 3,
-         "nombre_rol":"Atencion al Cliente"
         }
 
     ],
@@ -60,13 +55,6 @@
          "id_usuario":2,
          "contraseña":"cliente123",
          "id_rol":2,
-         "estado_cuenta":"ACTIVA"
-        },
-        
-        {
-         "id_usuario":3,
-         "contraseña":"atencion123",
-         "id_rol":3,
          "estado_cuenta":"ACTIVA"
         }
   ]
