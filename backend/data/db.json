@@ -43,7 +43,7 @@
 
     ],
 
-         "usuarios":[
+         "users":[
         {
          "id_usuario":1,
          "contraseña":"admin123",
@@ -57,5 +57,5 @@
          "id_rol":2,
          "estado_cuenta":"ACTIVA"
         }
-  ]
+    ]
 }
