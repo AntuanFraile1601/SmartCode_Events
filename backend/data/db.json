@@ -1,61 +1,58 @@
+
 {
+        "personas": [
+
+    {
+      "id_persona": 1,
+      "nombre_completo": "Esteban",
+      "tipo_documento": "tarjeta de identidad",
+      "numero_documento": "123456789",
+      "correo_electronico": "esteban123@gmail.com",
+      "telefono": "3214152139"
+    },
+
+    {
+      "id_persona": 2,
+      "nombre_completo": "Maria",
+      "tipo_documento": "cedula de ciudadania",
+      "numero_documento": "987654321",
+      "correo_electronico": "maria@gmail.com",
+      "telefono": "3101234567"
+    },
+
+    {
+      "id_persona": 3,
+      "nombre_completo": "Antuan",
+      "tipo_documento": "cedula de ciudadania",
+      "numero_documento": "456789123",
+      "correo_electronico": "antuan@gmail.com",
+      "telefono": "3201234567"
+    }
+  ],
+        "roles": [
+    {
+      "id_rol": 1,
+      "nombre_rol": "Administrador"
+    },
     
-        "personas":[
-        {
-         "id_persona":1,
-         "Nombre_completo":"Esteban",
-         "Tipo_documento":"tarjeta de identidad",
-         "numero_documento":"123456789",
-         "correo_electronico":"esteban123@gmail.com",
-         "telefono":"3214152139"
-        },
+    {
+      "id_rol": 2,
+      "nombre_rol": "Cliente"
+    }
+  ],
+        "users": [
+    {
+      "id_persona": 1,
+      "contrasena": "admin123",
+      "id_rol": 1,
+      "estado_cuenta": "ACTIVA"
+    },
 
-        {
-         "id_persona":2,
-         "nombre_completo":"Maria",
-         "tipo_documento":"cedula de ciudadania",
-         "numero_documento":"987654321",
-         "correo_electronico":"maria@gmail.com",
-         "telefono":"3101234567"
-        },
-
-        {
-         "id_persona":3,
-         "nombre_completo":"Antuan",
-         "tipo_documento":"cedula de ciudadania",
-         "numero_documento":"456789123",
-         "correo_electronico":"antuan@gmail.com",
-         "telefono":"3201234567"
-        }
-    
-    ],
-
-         "roles":[
-        {
-         "id_rol":1,
-         "nombre_rol":"Administrador"
-        },
-
-        {
-         "id_rol":2,
-         "nombre_rol":"Cliente"
-        }
-
-    ],
-
-         "users":[
-        {
-         "id_usuario":1,
-         "contraseña":"admin123",
-         "id_rol":1,
-         "estado_cuenta":"ACTIVA"
-        },
-        
-        {
-         "id_usuario":2,
-         "contraseña":"cliente123",
-         "id_rol":2,
-         "estado_cuenta":"ACTIVA"
-        }
-    ]
+    {
+      "id_persona": 2,
+      "contrasena": "cliente123",
+      "id_rol": 2,
+      "estado_cuenta": "ACTIVA"
+    }
+  ]
 }
