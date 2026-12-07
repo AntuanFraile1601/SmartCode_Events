@@ -1,7 +1,5 @@
-
 {
-        "personas": [
-
+  "personas": [
     {
       "id_persona": 1,
       "nombre_completo": "Esteban",
@@ -10,7 +8,6 @@
       "correo_electronico": "esteban123@gmail.com",
       "telefono": "3214152139"
     },
-
     {
       "id_persona": 2,
       "nombre_completo": "Maria",
@@ -19,7 +16,6 @@
       "correo_electronico": "maria@gmail.com",
       "telefono": "3101234567"
     },
-
     {
       "id_persona": 3,
       "nombre_completo": "Antuan",
@@ -29,28 +25,26 @@
       "telefono": "3201234567"
     }
   ],
-        "roles": [
+  "roles": [
     {
       "id_rol": 1,
       "nombre_rol": "Administrador"
     },
-    
     {
       "id_rol": 2,
       "nombre_rol": "Cliente"
     }
   ],
-        "users": [
+  "users": [
     {
       "id_persona": 1,
-      "contrasena": "admin123",
+      "contrasena": "$2b$10$5NZYm38S6//.7alolK6IiuzQ2ELwa.JZc1dQ.KJvQSbNq1xUn/5He",
       "id_rol": 1,
       "estado_cuenta": "ACTIVA"
     },
-
     {
       "id_persona": 2,
-      "contrasena": "cliente123",
+      "contrasena": "$2b$10$kv9dyWWL/jQuj60VQYyeBejiKvjmM2ZtKPzN9oDXDQXFivszmBNd2",
       "id_rol": 2,
       "estado_cuenta": "ACTIVA"
     }
