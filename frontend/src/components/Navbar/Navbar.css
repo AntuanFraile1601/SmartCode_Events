@@ -16,3 +16,55 @@
   --bs-offcanvas-border-width: 1px;
   --bs-offcanvas-border-color: var(--se-dorado);
 }
+
+/* --------------------------------------------------------------------------
+   Desplegable del perfil (nombre del usuario + "Cerrar sesión").
+   Clases exclusivas; no afectan al resto del Navbar.
+   -------------------------------------------------------------------------- */
+
+/* Contenedor que sirve de referencia para posicionar el menú bajo el ícono */
+.se-navbar .se-perfil {
+  position: relative;
+}
+
+/* Se alinea al borde derecho del ícono y crece hacia la izquierda,
+   así no se sale de la pantalla en móvil */
+.se-navbar .se-perfil-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1050;
+  min-width: 12rem;
+  max-width: calc(100vw - 1rem);
+  margin-top: 0.25rem;
+  padding: 0.75rem;
+  background-color: var(--bs-body-bg, #fff);
+  color: var(--bs-body-color, #212529);
+  border: 1px solid var(--se-dorado);
+  border-radius: 0.5rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.se-navbar .se-perfil-menu-nombre {
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--se-dorado);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.se-navbar .se-perfil-menu-accion {
+  display: block;
+  width: 100%;
+  padding: 0.375rem 0.5rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0.25rem;
+  color: inherit;
+  text-align: left;
+}
+
+.se-navbar .se-perfil-menu-accion:hover,
+.se-navbar .se-perfil-menu-accion:focus-visible {
+  background-color: rgba(0, 0, 0, 0.06);
+}

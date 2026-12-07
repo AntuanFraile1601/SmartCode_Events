@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Registro · estilos propios (Módulo 1 · Autenticación)
+   Complementa a theme.css y a Bootstrap. Solo lo que es propio de esta interfaz.
+   Prefijo de clases: registro-
+   ========================================================================== */
+
+/* Tarjeta: esquinas más redondeadas y sombra más marcada que la base del tema.
+   Se usan las variables de Bootstrap, no valores propios */
+.card.registro-tarjeta {
+  border-radius: var(--bs-border-radius-xl);
+  box-shadow: var(--bs-box-shadow);
+}
+
+/* Texto de ejemplo dentro de los campos en azul marino, como en el mockup */
+.registro-formulario .form-control::placeholder {
+  color: var(--se-azul-marino);
+  opacity: 1;
+}
+
+/* Lista desplegable con error: Bootstrap agrega su propio ícono de alerta.
+   Se quita para dejar solo la flecha, porque los íconos son de Bootstrap Icons (README §14) */
+.registro-formulario .form-select.is-invalid:not([multiple]):not([size]) {
+  --bs-form-select-bg-icon: none;
+  padding-right: 2.25rem;
+  background-position: right 0.75rem center;
+  background-size: 16px 12px;
+}
+
+/* Botón del ojo dentro del campo de contraseña: sin fondo ni borde visibles,
+   para no tapar el borde dorado del campo */
+.btn-icono.registro-ver-contrasena {
+  --bs-btn-padding-x: 0.5rem;
+  --bs-btn-padding-y: 0.25rem;
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-bg: transparent;
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: transparent;
+}
+
+.registro-ver-contrasena .bi {
+  font-size: 1.25rem;
+  line-height: 1;
+}
