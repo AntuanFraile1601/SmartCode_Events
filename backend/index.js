@@ -63,7 +63,7 @@ server.post("/login", async (req, res) => {
     }
 
     // 5. Verificar la contraseña con bcrypt
-    const contrasenaCorrecta = await bcrypt.compare(contrasena, cuenta["contraseña"]);
+    const contrasenaCorrecta = await bcrypt.compare(contrasena, cuenta["contrasena"]);
     if (!contrasenaCorrecta) {
       return responderError(res, 401, "credencialesInvalidas");
     }

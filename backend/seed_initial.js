@@ -31,12 +31,12 @@ async function inicializarContrasenas() {
   let omitidas = 0;
 
   for (const cuenta of db.users) {
-    const contrasena = cuenta["contraseña"];
+    const contrasena = cuenta["contrasena"];
 
     if (esHashBcrypt(contrasena)) {
       omitidas++; // ya estaba cifrada
     } else if (typeof contrasena === "string" && contrasena !== "") {
-      cuenta["contraseña"] = await bcrypt.hash(contrasena, RONDAS_SALT);
+      cuenta["contrasena"] = await bcrypt.hash(contrasena, RONDAS_SALT);
       cifradas++;
     } else {
       console.warn(`La cuenta con id_persona ${cuenta.id_persona} no tiene contraseña válida; se omite.`);
