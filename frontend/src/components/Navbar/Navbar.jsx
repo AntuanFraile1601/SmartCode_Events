@@ -1,7 +1,60 @@
 import "./Navbar.css";
-import { Link, NavLink } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 
-function Navbar({ sesionIniciada = false }) {
+// Identificador de rol, tomado de la colección "roles" de db.json
+// ({ id_rol: 1, nombre_rol: "Administrador" }).
+const ID_ROL_ADMINISTRADOR = 1;
+
+// Opciones PROVISIONALES del administrador (solo para pruebas, hasta que
+// exista el diseño definitivo). "ruta: null" significa que todavía no hay una
+// ruta definida: se muestra el elemento pero no navega.
+const OPCIONES_ADMIN = [
+  { texto: "Categoría", ruta: null },
+  { texto: "Disponibilidad", ruta: "/disponibilidad" }, // misma ruta que ya usa el Navbar
+  { texto: "Cotizaciones", ruta: null },
+  { texto: "Reservas", ruta: null },
+  { texto: "Pagos", ruta: null },
+  { texto: "Gestión de empleados", ruta: null },
+];
+
+function Navbar({ usuario = null, onCerrarSesion }) {
+  const navigate = useNavigate();
+  const [menuPerfilAbierto, setMenuPerfilAbierto] = useState(false);
+  const perfilRef = useRef(null);
+
+  // La sesión se deduce del usuario recibido por props (sin duplicar estado).
+  const sesionIniciada = usuario !== null;
+  const esAdministrador =
+    sesionIniciada && usuario.id_rol === ID_ROL_ADMINISTRADOR;
+
+  // Con el menú abierto: se cierra al tocar/hacer clic fuera o con Escape.
+  useEffect(() => {
+    if (!menuPerfilAbierto) return undefined;
+
+    const cerrarSiClicFuera = (evento) => {
+      if (perfilRef.current && !perfilRef.current.contains(evento.target)) {
+        setMenuPerfilAbierto(false);
+      }
+    };
+    const cerrarConEscape = (evento) => {
+      if (evento.key === "Escape") setMenuPerfilAbierto(false);
+    };
+
+    document.addEventListener("pointerdown", cerrarSiClicFuera);
+    document.addEventListener("keydown", cerrarConEscape);
+    return () => {
+      document.removeEventListener("pointerdown", cerrarSiClicFuera);
+      document.removeEventListener("keydown", cerrarConEscape);
+    };
+  }, [menuPerfilAbierto]);
+
+  const manejarCerrarSesion = () => {
+    setMenuPerfilAbierto(false); // 1. cerrar el desplegable
+    onCerrarSesion(); //            2. eliminar el usuario del estado de App
+    navigate("/"); //               3. volver a Inicio
+  };
+
   return (
     <nav className="navbar navbar-expand-lg se-navbar" aria-label="Navegación principal">
       <div className="container-fluid">
@@ -23,9 +76,33 @@ function Navbar({ sesionIniciada = false }) {
               <Link to="/mensajes" className="btn btn-icono" aria-label="Mensajes">
                 <i className="bi bi-chat-square se-icono-dorado" aria-hidden="true"></i>
               </Link>
-              <Link to="/perfil" className="btn btn-icono" aria-label="Mi Perfil">
-                <i className="bi bi-person-circle se-icono-dorado" aria-hidden="true"></i>
-              </Link>
+
+              {/* Ícono de perfil: abre un menú pequeño con el nombre y "Cerrar sesión" */}
+              <div className="se-perfil" ref={perfilRef}>
+                <button
+                  type="button"
+                  className="btn btn-icono"
+                  aria-label="Mi Perfil"
+                  aria-expanded={menuPerfilAbierto}
+                  aria-controls="menuPerfil"
+                  onClick={() => setMenuPerfilAbierto((abierto) => !abierto)}
+                >
+                  <i className="bi bi-person-circle se-icono-dorado" aria-hidden="true"></i>
+                </button>
+
+                {menuPerfilAbierto && (
+                  <div className="se-perfil-menu" id="menuPerfil">
+                    <p className="se-perfil-menu-nombre">{usuario.nombre_completo}</p>
+                    <button
+                      type="button"
+                      className="se-perfil-menu-accion"
+                      onClick={manejarCerrarSesion}
+                    >
+                      Cerrar sesión
+                    </button>
+                  </div>
+                )}
+              </div>
             </>
           ) : (
             <Link to="/registro" className="btn btn-principal">Registrarse</Link>
@@ -53,17 +130,39 @@ function Navbar({ sesionIniciada = false }) {
 
           <div className="offcanvas-body">
             <ul className="navbar-nav flex-grow-1 justify-content-lg-end align-items-lg-center gap-2">
-              <li><NavLink to="/catalogo" className="btn btn-secundario">Catálogo</NavLink></li>
-              <li><NavLink to="/disponibilidad" className="btn btn-secundario">Disponibilidad</NavLink></li>
-
-              {sesionIniciada ? (
-                <>
-                  <li><NavLink to="/mis-cotizaciones" className="btn btn-secundario">Mis Cotizaciones</NavLink></li>
-                  <li><NavLink to="/mis-reservas" className="btn btn-secundario">Mis Reservas</NavLink></li>
-                  <li><NavLink to="/mis-pagos" className="btn btn-secundario">Mis Pagos</NavLink></li>
-                </>
+              {esAdministrador ? (
+                // Administrador: opciones provisionales
+                OPCIONES_ADMIN.map(({ texto, ruta }) => (
+                  <li key={texto}>
+                    {ruta ? (
+                      <NavLink to={ruta} className="btn btn-secundario">{texto}</NavLink>
+                    ) : (
+                      <button
+                        type="button"
+                        className="btn btn-secundario"
+                        aria-disabled="true"
+                        title="Opción provisional: aún sin ruta definida"
+                      >
+                        {texto}
+                      </button>
+                    )}
+                  </li>
+                ))
               ) : (
-                <li><NavLink to="/iniciar-sesion" className="btn btn-secundario">Iniciar Sesión</NavLink></li>
+                <>
+                  <li><NavLink to="/catalogo" className="btn btn-secundario">Catálogo</NavLink></li>
+                  <li><NavLink to="/disponibilidad" className="btn btn-secundario">Disponibilidad</NavLink></li>
+
+                  {sesionIniciada ? (
+                    <>
+                      <li><NavLink to="/mis-cotizaciones" className="btn btn-secundario">Mis Cotizaciones</NavLink></li>
+                      <li><NavLink to="/mis-reservas" className="btn btn-secundario">Mis Reservas</NavLink></li>
+                      <li><NavLink to="/mis-pagos" className="btn btn-secundario">Mis Pagos</NavLink></li>
+                    </>
+                  ) : (
+                    <li><NavLink to="/login" className="btn btn-secundario">Iniciar Sesión</NavLink></li>
+                  )}
+                </>
               )}
             </ul>
           </div>
