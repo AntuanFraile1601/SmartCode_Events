@@ -2,7 +2,28 @@ import "./Footer.css";
 
 import { Link } from "react-router-dom";
 
-function Footer({ sesionIniciada = false }) {
+// Identificador de rol, tomado de la colección "roles" de db.json
+// ({ id_rol: 1, nombre_rol: "Administrador" }).
+const ID_ROL_ADMINISTRADOR = 1;
+
+// Opciones PROVISIONALES del administrador (las mismas que en el Navbar).
+// "ruta: null" significa que todavía no hay una ruta definida: se muestra el
+// texto pero no navega.
+const OPCIONES_ADMIN = [
+  { texto: "Categoría", ruta: null },
+  { texto: "Disponibilidad", ruta: "/disponibilidad" }, // misma ruta que ya usa el Footer
+  { texto: "Cotizaciones", ruta: null },
+  { texto: "Reservas", ruta: null },
+  { texto: "Pagos", ruta: null },
+  { texto: "Gestión de empleados", ruta: null },
+];
+
+function Footer({ usuario = null }) {
+  // La sesión se deduce del usuario recibido por props (sin duplicar estado).
+  const sesionIniciada = usuario !== null;
+  const esAdministrador =
+    sesionIniciada && usuario.id_rol === ID_ROL_ADMINISTRADOR;
+
   return (
     <footer className="se-footer">
       <div className="container py-4">
@@ -18,18 +39,38 @@ function Footer({ sesionIniciada = false }) {
             <h2 className="se-titulo">Enlaces rápidos</h2>
             <nav aria-label="Enlaces rápidos">
               <ul className="list-unstyled mb-0">
-                <li><Link to="/catalogo">Catálogo</Link></li>
-                <li><Link to="/disponibilidad">Disponibilidad</Link></li>
-
-                {sesionIniciada ? (
-                  <>
-                    <li><Link to="/mis-reservas">Mis Reservas</Link></li>
-                    <li><Link to="/perfil">Mi Perfil</Link></li>
-                  </>
+                {esAdministrador ? (
+                  // Administrador: opciones provisionales
+                  OPCIONES_ADMIN.map(({ texto, ruta }) => (
+                    <li key={texto}>
+                      {ruta ? (
+                        <Link to={ruta}>{texto}</Link>
+                      ) : (
+                        <span
+                          aria-disabled="true"
+                          title="Opción provisional: aún sin ruta definida"
+                        >
+                          {texto}
+                        </span>
+                      )}
+                    </li>
+                  ))
                 ) : (
                   <>
-                    <li><Link to="/iniciar-sesion">Iniciar Sesión</Link></li>
-                    <li><Link to="/registro">Registrarse</Link></li>
+                    <li><Link to="/catalogo">Catálogo</Link></li>
+                    <li><Link to="/disponibilidad">Disponibilidad</Link></li>
+
+                    {sesionIniciada ? (
+                      <>
+                        <li><Link to="/mis-reservas">Mis Reservas</Link></li>
+                        <li><Link to="/perfil">Mi Perfil</Link></li>
+                      </>
+                    ) : (
+                      <>
+                        <li><Link to="/login">Iniciar Sesión</Link></li>
+                        <li><Link to="/registro">Registrarse</Link></li>
+                      </>
+                    )}
                   </>
                 )}
               </ul>

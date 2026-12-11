@@ -1,0 +1,45 @@
+/* ==========================================================================
+   Módulo Login · prefijo "login-"
+   Colores, bordes, redondeos y sombras vienen de theme.css (--se-*, --bs-*).
+   Aquí solo van medidas y posicionamiento propios del módulo.
+   ========================================================================== */
+
+/* Centrado vertical en el espacio entre Navbar y Footer */
+.login-page {
+  min-height: 75vh;
+}
+
+.login-card {
+  max-width: 24rem;
+}
+
+/* Caja del logo (el color y el borde los pone .se-imagen-vacia) */
+.login-logo {
+  height: 3rem;
+  font-size: 1.25rem;
+}
+
+/* Contenedor para poder superponer el ojo sobre el campo */
+.login-password-wrapper {
+  position: relative;
+}
+
+.login-password-input {
+  padding-right: 3rem;
+}
+
+.login-toggle {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  padding: 0;
+  font-size: 1.15rem;
+  line-height: 1;
+  background: none;
+  border: 0;
+  transform: translateY(-50%);
+}
+
+.login-link-forgot {
+  margin-top: 0.5rem;
+}
