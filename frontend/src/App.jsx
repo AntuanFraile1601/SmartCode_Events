@@ -105,7 +105,7 @@ function App() {
         <Route path="/" element={<Inicio />} />
 
          <Route path="/registro" element={<Registro />} />  
-=======
+
         <Route
           path="/login"
           element={<Login onLoginExitoso={manejarLoginExitoso} />}
