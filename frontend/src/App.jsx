@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
@@ -9,10 +9,11 @@ import InicioAdmin from "./modules/inicio/pages/inicioAdmin";
 
 // Clave de localStorage donde se conserva el usuario autenticado.
 const CLAVE_USUARIO = "usuarioAutenticado";
+const CLAVE_TOKEN = "tokenAutenticacion";
 
 // Roles válidos, tomados de la colección "roles" de db.json
 // (1 = Administrador, 2 = Cliente).
-const ROLES_VALIDOS = [1, 2];
+const ROLES_VALIDOS = [1, 2, 3, 4, 5];
 
 // Deja solo los datos del usuario que se pueden conservar.
 // Es una lista cerrada: cualquier otro campo (por ejemplo una contraseña
@@ -38,6 +39,7 @@ function esUsuarioValido(usuario) {
     typeof usuario.nombre_completo === "string" &&
     usuario.nombre_completo.trim() !== "" &&
     ROLES_VALIDOS.includes(usuario.id_rol)
+    
   );
 }
 
@@ -70,14 +72,23 @@ function App() {
   // Se inicializa con el usuario guardado en localStorage (si existe y es válido).
   // Guarda solo los datos del usuario (nunca la contraseña).
   const [usuarioAutenticado, setUsuarioAutenticado] = useState(leerUsuarioGuardado);
+  const [tokenAutenticacion, setTokenAutenticacion] = useState(
+  () => localStorage.getItem(CLAVE_TOKEN)
+);
 
   // Inicio de sesión exitoso: actualiza el estado compartido y guarda el usuario.
-  const manejarLoginExitoso = (usuario) => {
+  const manejarLoginExitoso = (usuario, token) => {
     const usuarioLimpio = limpiarUsuario(usuario);
     setUsuarioAutenticado(usuarioLimpio);
-    try {
+    setTokenAutenticacion(token);
+    try 
+    {
       localStorage.setItem(CLAVE_USUARIO, JSON.stringify(usuarioLimpio));
-    } catch {
+      localStorage.setItem(CLAVE_TOKEN, token);
+
+    }
+    catch
+    {
       // Si no se puede guardar, la sesión sigue activa pero no persistirá al recargar.
     }
   };
@@ -86,8 +97,11 @@ function App() {
   // (La redirección a "/" la hace el Navbar.)
   const cerrarSesion = () => {
     setUsuarioAutenticado(null);
+    setTokenAutenticacion(null);
+
     try {
       localStorage.removeItem(CLAVE_USUARIO);
+      localStorage.removeItem(CLAVE_TOKEN);
     } catch {
       // Sin acceso a localStorage: el estado ya quedó limpio.
     }
@@ -103,10 +117,26 @@ function App() {
           path="/login"
           element={<Login onLoginExitoso={manejarLoginExitoso} />}
         />
-        <Route
-          path="/inicio-admin"
-          element={<InicioAdmin usuario={usuarioAutenticado} />}
-        />
+        
+      <Route
+        path="/inicio-admin"
+        element=
+      {
+        usuarioAutenticado?.id_rol === 1 ? 
+        (
+          <InicioAdmin
+          usuario={usuarioAutenticado}
+          token={tokenAutenticacion}
+          />
+        ): 
+
+        (
+        <Navigate to="/" replace />
+        )
+
+      }/>
+
+
       </Routes>
 
       <Footer usuario={usuarioAutenticado} />

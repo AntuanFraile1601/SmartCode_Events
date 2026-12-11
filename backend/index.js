@@ -4,6 +4,125 @@
 const path = require("path");
 const jsonServer = require("json-server");
 const bcrypt = require("bcrypt");
+const crypto = require("crypto");
+
+// cargar la clave privada desde backend/.env
+process.loadEnvFile(path.join(__dirname, ".env"));
+
+const JWT_SECRET = process.env.JWT_SECRET;
+
+if (!JWT_SECRET) 
+{
+  throw new Error("No se encontró JWT_SECRET en backend/.env");
+}
+
+// genera un token de autenticación firmado.
+function generarToken(idPersona) {
+  const encabezado = Buffer.from(
+    JSON.stringify({ alg: "HS256", typ: "JWT" })
+  ).toString("base64url");
+
+  const contenido = Buffer.from(
+    JSON.stringify({
+      id_persona: idPersona,
+      exp: Math.floor(Date.now() / 1000) + 60 * 60
+    })
+  ).toString("base64url");
+
+  const datos = `${encabezado}.${contenido}`;
+
+  const firma = crypto
+    .createHmac("sha256", JWT_SECRET)
+    .update(datos)
+    .digest("base64url");
+
+  return `${datos}.${firma}`;
+}
+
+// verifica que el token sea auténtico y no esté vencido.
+function verificarToken(token) 
+{
+  try 
+  {
+    const partes = token.split(".");
+
+    if (partes.length !== 3) return null;
+
+    const [encabezado, contenido, firma] = partes;
+    const datos = `${encabezado}.${contenido}`;
+
+    const firmaEsperada = crypto
+      .createHmac("sha256", JWT_SECRET)
+      .update(datos)
+      .digest("base64url");
+
+    const firmaRecibidaBuffer = Buffer.from(firma);
+    const firmaEsperadaBuffer = Buffer.from(firmaEsperada);
+
+    if (
+      firmaRecibidaBuffer.length !== firmaEsperadaBuffer.length ||
+      !crypto.timingSafeEqual(firmaRecibidaBuffer, firmaEsperadaBuffer)
+    ) 
+    {
+      return null;
+    }
+
+    const payload = JSON.parse(
+      Buffer.from(contenido, "base64url").toString("utf8")
+    );
+
+    if (
+      !Number.isInteger(payload.id_persona) ||
+      !Number.isInteger(payload.exp) ||
+      payload.exp <= Math.floor(Date.now() / 1000)
+    ) 
+    {
+      return null;
+    }
+
+    return payload;
+  } catch {
+    return null;
+  }
+}
+
+// comprueba que la solicitud pertenezca a un administrador activo.
+function verificarAdministrador(req, res, next) {
+  const autorizacion = req.headers.authorization;
+
+  if (!autorizacion || !autorizacion.startsWith("Bearer ")) 
+  {
+    return res.status(401).json({ exito: false,mensaje: "Debe iniciar sesión para realizar esta acción."});
+  }
+
+  const token = autorizacion.slice(7);
+  const payload = verificarToken(token);
+
+  if (!payload) 
+  {
+    return res.status(401).json({ exito: false, mensaje: "La sesión no es válida o ha vencido."});
+  }
+
+  const usuarios = router.db.get("users").value();
+  const roles = router.db.get("roles").value();
+
+  const cuenta = usuarios.find(
+    (u) => u.id_persona === payload.id_persona
+  );
+
+  if (!cuenta || cuenta.estado_cuenta !== ESTADO_CUENTA_ACTIVA) 
+  {
+    return res.status(403).json({ exito: false, mensaje: "La cuenta no está activa."});
+  }
+
+  const rol = roles.find((r) => r.id_rol === cuenta.id_rol);
+
+  if (!rol || rol.id_rol !== 1) 
+  {
+    return res.status(403).json({ exito: false, mensaje: "Solo un administrador puede realizar esta acción." });
+  }
+next();
+}
 
 const PUERTO = process.env.PORT || 3001;
 const ESTADO_CUENTA_ACTIVA = "ACTIVA";
@@ -79,20 +198,149 @@ server.post("/login", async (req, res) => {
       return responderError(res, 401, "credencialesInvalidas");
     }
 
-    // 8. Responder sin la contraseña
+    // 8. responder sin la contraseña
+
     return res.status(200).json({
+    exito: true,
+    token: generarToken(persona.id_persona),
+    usuario: {
+    id_persona: persona.id_persona,
+    nombre_completo: persona.nombre_completo,
+    correo_electronico: persona.correo_electronico,
+    id_rol: rol.id_rol,
+    nombre_rol: rol.nombre_rol,
+  },
+});
+  } catch (error) {
+    console.error("Error en POST /login:", error.message);
+    return responderError(res, 500, "errorServidor");
+  }
+});
+
+// Crear usuarios internos. Solo puede hacerlo un administrador.
+server.post("/usuarios-internos", verificarAdministrador, async (req, res) => {
+  try {
+    const {
+      nombre_completo,
+      tipo_documento,
+      numero_documento,
+      correo_electronico,
+      telefono,
+      contrasena,
+      id_rol
+    } = req.body || {};
+
+    // 1. Validar los campos obligatorios.
+    if (
+      !nombre_completo?.trim() ||
+      !tipo_documento?.trim() ||
+      !numero_documento?.trim() ||
+      !correo_electronico?.trim() ||
+      !telefono?.trim() ||
+      typeof contrasena !== "string" ||
+      !contrasena ||
+      ![3, 4, 5].includes(Number(id_rol))
+    ) {
+      return res.status(400).json({
+        exito: false,
+        mensaje: "Todos los campos son obligatorios y debe seleccionar un rol interno válido."
+      });
+    }
+
+    const personas = router.db.get("personas").value();
+    const usuarios = router.db.get("users").value();
+    const roles = router.db.get("roles").value();
+
+    const correo = correo_electronico.trim().toLowerCase();
+    const documento = numero_documento.trim();
+    const rol = roles.find(r => r.id_rol === Number(id_rol));
+
+    if (!rol || ![3, 4, 5].includes(rol.id_rol)) {
+      return res.status(400).json({
+        exito: false,
+        mensaje: "El rol seleccionado no está permitido."
+      });
+    }
+
+    // 2. Buscar si ya existe una persona con ese correo o documento.
+    const personaExistente = personas.find(p =>
+      p.correo_electronico?.toLowerCase() === correo ||
+      p.numero_documento === documento
+    );
+
+    let persona;
+
+    if (personaExistente) {
+      // Solo reutilizar personas que todavía no tengan cuenta.
+      if (usuarios.some(u => u.id_persona === personaExistente.id_persona)) {
+        return res.status(409).json({
+          exito: false,
+          mensaje: "Ya existe una cuenta con esos datos."
+        });
+      }
+
+      // Comprobar que ambos datos correspondan a la misma persona.
+      if (
+        personaExistente.correo_electronico?.toLowerCase() !== correo ||
+        personaExistente.numero_documento !== documento
+      ) {
+        return res.status(409).json({
+          exito: false,
+          mensaje: "El correo o documento ya está registrado con otros datos."
+        });
+      }
+
+      persona = personaExistente;
+    } else {
+      // 3. Crear el registro de la persona.
+      const nuevoId = personas.length
+        ? Math.max(...personas.map(p => p.id_persona)) + 1
+        : 1;
+
+      persona = {
+        id_persona: nuevoId,
+        nombre_completo: nombre_completo.trim(),
+        tipo_documento: tipo_documento.trim(),
+        numero_documento: documento,
+        correo_electronico: correo,
+        telefono: telefono.trim()
+      };
+
+      router.db.get("personas").push(persona).write();
+    }
+
+    // 4. Encriptar la contraseña con bcrypt.
+    const contrasenaHash = await bcrypt.hash(contrasena, 10);
+
+    // 5. Crear la cuenta del usuario.
+    const nuevaCuenta = 
+    {
+      id_persona: persona.id_persona,
+      contrasena: contrasenaHash,
+      id_rol: rol.id_rol,
+      estado_cuenta: ESTADO_CUENTA_ACTIVA
+    };
+
+    router.db.get("users").push(nuevaCuenta).write();
+
+    return res.status(201).json({
       exito: true,
-      usuario: {
+      mensaje: "Usuario interno creado correctamente.",
+      usuario: 
+      {
         id_persona: persona.id_persona,
         nombre_completo: persona.nombre_completo,
         correo_electronico: persona.correo_electronico,
         id_rol: rol.id_rol,
-        nombre_rol: rol.nombre_rol,
-      },
+        nombre_rol: rol.nombre_rol
+      }
     });
-  } catch (error) {
-    console.error("Error en POST /login:", error.message);
-    return responderError(res, 500, "errorServidor");
+
+  } catch (error) 
+  {
+    console.error("Error al crear usuario interno:", error.message);
+
+    return res.status(500).json({exito: false, mensaje: "No se pudo crear el usuario interno."});
   }
 });
 
