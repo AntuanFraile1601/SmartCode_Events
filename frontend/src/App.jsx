@@ -4,6 +4,9 @@ import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
 import Inicio from "./modules/inicio/pages/inicio";
+
+import Registro from "./modules/autenticacion/pages/registro"; 
+
 import Login from "./modules/autenticacion/pages/login";
 import InicioAdmin from "./modules/inicio/pages/inicioAdmin";
 
@@ -65,6 +68,7 @@ function leerUsuarioGuardado() {
   }
 }
 
+
 function App() {
   // Usuario autenticado compartido entre las páginas.
   // Se inicializa con el usuario guardado en localStorage (si existe y es válido).
@@ -99,6 +103,9 @@ function App() {
 
       <Routes>
         <Route path="/" element={<Inicio />} />
+
+         <Route path="/registro" element={<Registro />} />  
+
         <Route
           path="/login"
           element={<Login onLoginExitoso={manejarLoginExitoso} />}
@@ -107,6 +114,7 @@ function App() {
           path="/inicio-admin"
           element={<InicioAdmin usuario={usuarioAutenticado} />}
         />
+
       </Routes>
 
       <Footer usuario={usuarioAutenticado} />

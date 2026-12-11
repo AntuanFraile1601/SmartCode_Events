@@ -1,17 +1,22 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import "../styles/registro.css";
 
 // Ruta existente en los componentes compartidos aprobados (Navbar)
-const RUTA_INICIAR_SESION = "/iniciar-sesion";
+const RUTA_INICIAR_SESION = "/login";
 
-// Pendiente: la documentación no define las opciones de "Tipo de documento".
-// Confirmar la lista con el equipo antes de dar el módulo por terminado.
+// Backend simulado (json-server). Si el puerto cambia, se cambia aquí.
+const URL_API = "http://localhost:3001";
+const MENSAJE_SIN_CONEXION = "No se pudo conectar con el servidor. Intenta de nuevo.";
+const MENSAJE_EXITO = "Cuenta creada. Ahora puedes iniciar sesión.";
+const ESPERA_REDIRECCION_MS = 1500;
+
+// "valor" es lo que se guarda en db.json; "etiqueta" es lo que ve la persona.
+// Pendiente: confirmar con el equipo si habrá más tipos (extranjería, pasaporte...).
 const TIPOS_DOCUMENTO = [
-  "Cédula de ciudadanía",
-  "Cédula de extranjería",
-  "Pasaporte",
+  { valor: "cedula de ciudadania", etiqueta: "Cédula de ciudadanía" },
+  { valor: "tarjeta de identidad", etiqueta: "Tarjeta de identidad" },
 ];
 
 const DATOS_INICIALES = {
@@ -68,6 +73,9 @@ function Registro() {
   const [datos, setDatos] = useState(DATOS_INICIALES);
   const [errores, setErrores] = useState({});
   const [verContrasena, setVerContrasena] = useState(false);
+  const [enviando, setEnviando] = useState(false);
+  const [aviso, setAviso] = useState(null); // { tipo: "exito" | "error", texto }
+  const navigate = useNavigate();
 
   const manejarCambio = (evento) => {
     const { name, value } = evento.target;
@@ -76,15 +84,51 @@ function Registro() {
     setErrores((anterior) => ({ ...anterior, [name]: undefined }));
   };
 
-  const manejarEnvio = (evento) => {
+  const manejarEnvio = async (evento) => {
     evento.preventDefault();
+    setAviso(null);
 
     const erroresNuevos = validar(datos);
     setErrores(erroresNuevos);
     if (Object.keys(erroresNuevos).length > 0) return;
 
-    // Pendiente: enviar los datos al backend (RF-AGU-001).
-    // El sistema asigna el rol Cliente automáticamente y la contraseña se almacena cifrada.
+    setEnviando(true);
+    try {
+      // El backend asigna el rol Cliente y cifra la contraseña
+      const respuesta = await fetch(`${URL_API}/registro`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nombre_completo: datos.nombreCompleto.trim(),
+          tipo_documento: datos.tipoDocumento,
+          numero_documento: datos.numeroDocumento.trim(),
+          correo_electronico: datos.correo.trim(),
+          telefono: datos.telefono.trim(),
+          contrasena: datos.contrasena,
+        }),
+      });
+      const resultado = await respuesta.json();
+
+      if (resultado.exito) {
+        setDatos(DATOS_INICIALES);
+        setAviso({ tipo: "exito", texto: MENSAJE_EXITO });
+        setTimeout(() => navigate(RUTA_INICIAR_SESION), ESPERA_REDIRECCION_MS);
+        return;
+      }
+
+      // Los duplicados se muestran en su propio campo; el resto, en el aviso
+      if (resultado.tipoError === "correoDuplicado") {
+        setErrores({ correo: resultado.mensaje });
+      } else if (resultado.tipoError === "documentoDuplicado") {
+        setErrores({ numeroDocumento: resultado.mensaje });
+      } else {
+        setAviso({ tipo: "error", texto: resultado.mensaje });
+      }
+    } catch {
+      setAviso({ tipo: "error", texto: MENSAJE_SIN_CONEXION });
+    } finally {
+      setEnviando(false);
+    }
   };
 
   const claseCampo = (campo, base) =>
@@ -92,6 +136,19 @@ function Registro() {
 
   return (
     <main>
+      {aviso && (
+        <div className="toast-container position-fixed top-0 start-50 translate-middle-x p-3">
+          <div
+            className={`toast show ${aviso.tipo === "exito" ? "toast-exito" : "toast-error"}`}
+            role="alert"
+            aria-live="assertive"
+            aria-atomic="true"
+          >
+            <div className="toast-body text-center">{aviso.texto}</div>
+          </div>
+        </div>
+      )}
+
       <div className="container py-4 py-md-5">
         <div className="row justify-content-center">
           <div className="col-12 col-sm-10 col-md-7 col-lg-5 col-xl-4">
@@ -150,8 +207,8 @@ function Registro() {
                         Tipo de documento
                       </option>
                       {TIPOS_DOCUMENTO.map((tipo) => (
-                        <option key={tipo} value={tipo}>
-                          {tipo}
+                        <option key={tipo.valor} value={tipo.valor}>
+                          {tipo.etiqueta}
                         </option>
                       ))}
                     </select>
@@ -255,8 +312,8 @@ function Registro() {
 
                   {/* Botón: ancho completo en móvil, centrado desde sm (README §12) */}
                   <div className="d-grid d-sm-flex justify-content-sm-center mb-3">
-                    <button type="submit" className="btn btn-principal">
-                      Registrarme
+                    <button type="submit" className="btn btn-principal" disabled={enviando}>
+                      {enviando ? "Registrando..." : "Registrarme"}
                     </button>
                   </div>
 
