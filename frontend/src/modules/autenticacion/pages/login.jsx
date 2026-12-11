@@ -76,7 +76,7 @@ function Login({ onLoginExitoso }) {
       }
 
       // Avisar a App.jsx del usuario autenticado y navegar.
-      onLoginExitoso(usuario);
+      onLoginExitoso(usuario, resultado.token);
       navigate(ruta);
     } catch (error) {
       setMensajeError(

@@ -69,9 +69,17 @@ export async function iniciarSesion(correo, contrasena) {
     const datos = await leerJson(respuesta);
 
     // 3. Inicio de sesión correcto: devolver el usuario recibido
-    if (respuesta.ok && datos && datos.exito === true && datos.usuario) {
-      return { exito: true, usuario: datos.usuario };
-    }
+   if 
+      (
+        respuesta.ok &&
+        datos &&
+        datos.exito === true &&
+        datos.usuario &&
+        datos.token
+      )
+      {
+        return{ exito: true, usuario: datos.usuario, token: datos.token, }; 
+      } 
 
     // 4. Error conocido enviado por el backend
     //    (credencialesInvalidas, cuentaInactiva, datosIncompletos, errorServidor)

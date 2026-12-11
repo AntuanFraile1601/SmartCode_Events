@@ -23,6 +23,30 @@
       "numero_documento": "456789123",
       "correo_electronico": "antuan@gmail.com",
       "telefono": "3201234567"
+    },
+    {
+      "id_persona": 4,
+      "nombre_completo": "Usuario Prueba2",
+      "tipo_documento": "cédula de ciudadanía",
+      "numero_documento": "3214152139",
+      "correo_electronico": "prueba2@gmail.com",
+      "telefono": "987456321"
+    },
+    {
+      "id_persona": 5,
+      "nombre_completo": "Usuario Prueba3",
+      "tipo_documento": "tarjeta de identidad",
+      "numero_documento": "1010121311",
+      "correo_electronico": "pepito123@gmail.com",
+      "telefono": "3118568689"
+    },
+    {
+      "id_persona": 6,
+      "nombre_completo": "antuan",
+      "tipo_documento": "tarjeta de identidad",
+      "numero_documento": "1010121415",
+      "correo_electronico": "antuanzin777@gmail.com",
+      "telefono": "3214123669"
     }
   ],
   "roles": [
@@ -33,19 +57,49 @@
     {
       "id_rol": 2,
       "nombre_rol": "Cliente"
+    },
+    {
+      "id_rol": 3,
+      "nombre_rol": "Financiero/Contable"
+    },
+    {
+      "id_rol": 4,
+      "nombre_rol": "Atención al Cliente"
+    },
+    {
+      "id_rol": 5,
+      "nombre_rol": "Logística"
     }
   ],
   "users": [
     {
       "id_persona": 1,
-      "contrasena": "$2b$10$5NZYm38S6//.7alolK6IiuzQ2ELwa.JZc1dQ.KJvQSbNq1xUn/5He",
+      "contrasena": "$2b$10$RL9oSC3BGjC0d/8MsG0H1eNUwPWR/YhcxhEUsoUUuX3nBHc2CbV1.",
       "id_rol": 1,
       "estado_cuenta": "ACTIVA"
     },
     {
       "id_persona": 2,
-      "contrasena": "$2b$10$kv9dyWWL/jQuj60VQYyeBejiKvjmM2ZtKPzN9oDXDQXFivszmBNd2",
+      "contrasena": "$2b$10$k1Ay.FRJyNKWQrAlcR5Zz.OgB1Ub.Q4dBhwlfllejvmPQ5Vu6CO/2",
       "id_rol": 2,
+      "estado_cuenta": "ACTIVA"
+    },
+    {
+      "id_persona": 4,
+      "contrasena": "$2b$10$FsignvDmWJZpRcMdOF9IV.WMNSk.GHEo28WK2O.0jYgZ/nfR5MmIy",
+      "id_rol": 5,
+      "estado_cuenta": "ACTIVA"
+    },
+    {
+      "id_persona": 5,
+      "contrasena": "$2b$10$Pixax01DvdK88hEcVtgCruMyK5lcfSJ9BwhQ7sqMogx6H9ql6Aps6",
+      "id_rol": 5,
+      "estado_cuenta": "ACTIVA"
+    },
+    {
+      "id_persona": 6,
+      "contrasena": "$2b$10$qaskj6oSHhv4G24WlEifUOL9qX10KteGFp0dYpPH6cI2D72LK5j16",
+      "id_rol": 5,
       "estado_cuenta": "ACTIVA"
     }
   ]
